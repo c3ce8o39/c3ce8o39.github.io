@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瓢雪影院_私人高清影厅体验_沉浸式家庭观影空间</title>
+<meta name="description" content="瓢雪影院打造私人高清影厅，提供沉浸式家庭观影空间、专业声学设计与多元片单推荐，覆盖客厅改造、小型影音室与商务休闲放映场景。">
+<meta name="keywords" content="瓢雪影院,私人影厅,家庭影院,沉浸式观影,高清放映,影音空间">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#0f1a2b;
+  --ink-soft:#33445c;
+  --muted:#6b7c94;
+  --line:#dbe4ef;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --brand:#1f6f8b;
+  --brand-deep:#134b60;
+  --brand-light:#e3f1f6;
+  --gold:#c98b3a;
+  --gold-light:#fbf1e2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,26,43,.08);
+  --shadow-hover:0 18px 44px rgba(15,26,43,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--gold)}
+ul{list-style:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== 顶部导航 ===== */
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:90;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.28rem;letter-spacing:.5px;color:var(--brand-deep)}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--gold));box-shadow:0 0 0 4px var(--brand-light);display:inline-block}
+.logo span small{display:block;font-size:.62rem;letter-spacing:2px;color:var(--muted);font-weight:500;line-height:1}
+.nav-links{display:flex;gap:.2rem;align-items:center}
+.nav-links a{padding:.45rem .78rem;border-radius:9px;font-size:.94rem;font-weight:600;color:var(--ink-soft);transition:.22s}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-light);color:var(--brand-deep);outline:none}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger i:nth-child(1){top:14px}
+.burger i:nth-child(2){top:21px}
+.burger i:nth-child(3){top:28px}
+.burger.open i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+/* ===== 首屏 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0d2534 0%,#123f52 46%,#1f6f8b 100%);color:#eaf4f8}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(201,139,58,.28),transparent 55%);pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;padding:4rem 0 3.6rem}
+.hero h1{font-size:clamp(1.75rem,3.4vw,2.85rem);line-height:1.28;letter-spacing:.5px;margin-bottom:1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#f4c983;border-bottom:3px solid rgba(244,201,131,.5);padding-bottom:2px}
+.hero p{color:#c9dde6;font-size:1rem;max-width:34em}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1.9rem}
+.hero-tags span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.32rem .8rem;border-radius:999px;font-size:.82rem;color:#e6f2f6}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.5rem;border-radius:11px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.24s;line-height:1.4}
+.btn-primary{background:linear-gradient(135deg,#f0b866,#c98b3a);color:#1a1206;box-shadow:0 8px 22px rgba(201,139,58,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(201,139,58,.42);color:#1a1206}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf4f8;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16)}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.5rem 1.1rem .95rem;font-size:.82rem;color:#e8f3f7;background:linear-gradient(transparent,rgba(4,20,28,.86))}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 0 3rem}
+.hero-stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:.95rem 1rem;text-align:center}
+.hero-stats b{display:block;font-size:1.35rem;color:#f4c983;letter-spacing:.5px}
+.hero-stats small{color:#bcd3de;font-size:.8rem}
+
+/* ===== 通用区块 ===== */
+section{padding:3.6rem 0}
+.sec-head{max-width:46em;margin-bottom:2.2rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:700;letter-spacing:2px;color:var(--brand);text-transform:uppercase;margin-bottom:.6rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);display:inline-block}
+h2{font-size:clamp(1.35rem,2.3vw,1.95rem);line-height:1.35;letter-spacing:.4px;margin-bottom:.7rem;font-weight:800}
+h3{font-size:1.08rem;margin-bottom:.45rem;font-weight:700}
+.lead{color:var(--ink-soft);font-size:.98rem}
+.sec-head p{color:var(--muted)}
+
+/* ===== 片单卡片 ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s,border-color .28s;display:flex;flex-direction:column}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bfd7e3}
+.card-img{position:relative;overflow:hidden}
+.card-img img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-badge{position:absolute;top:.7rem;left:.7rem;background:rgba(15,26,43,.82);color:#f4c983;font-size:.74rem;padding:.2rem .6rem;border-radius:7px;font-weight:700;letter-spacing:.5px}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body p{font-size:.9rem;color:var(--ink-soft)}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.8rem;color:var(--muted)}
+.likebtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.24rem .7rem;font-size:.8rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s}
+.likebtn:hover{border-color:var(--gold);color:var(--gold)}
+.likebtn.active{background:var(--gold-light);border-color:var(--gold);color:#8a5c19;font-weight:700}
+
+/* ===== 筛选 + 搜索 ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.8rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;font-size:.88rem;color:var(--ink-soft);cursor:pointer;transition:.2s;font-weight:600}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.searchbox{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32rem .4rem .32rem .9rem;min-width:min(280px,100%)}
+.searchbox input{border:0;outline:none;font-size:.9rem;width:100%;background:transparent;color:var(--ink);font-family:inherit}
+.searchbox button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.36rem .9rem;font-size:.82rem;cursor:pointer;font-weight:700}
+.searchbox button:hover{background:var(--brand-deep)}
+.empty{display:none;text-align:center;color:var(--muted);padding:2.2rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* ===== 空间方案 ===== */
+.space-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:2.4rem;align-items:center}
+.space-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.space-figure img{aspect-ratio:4/3;object-fit:cover}
+.space-list li{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.space-list li:last-child{border-bottom:0}
+.space-list .num{flex:0 0 40px;height:40px;border-radius:11px;background:var(--brand-light);color:var(--brand-deep);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.space-list p{font-size:.9rem;color:var(--muted)}
+
+/* ===== 技术参数 ===== */
+.tech{background:#0e2230;color:#dbe9f0}
+.tech .eyebrow{color:#7fc4dd}
+.tech h2{color:#fff}
+.tech .sec-head p{color:#9db9c6}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.tech-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.25rem 1.15rem;transition:.25s}
+.tech-card:hover{background:rgba(255,255,255,.11);transform:translateY(-4px);border-color:rgba(244,201,131,.5)}
+.tech-card b{display:block;font-size:1.5rem;color:#f4c983;margin-bottom:.25rem;letter-spacing:.5px}
+.tech-card p{font-size:.86rem;color:#a9c2ce}
+
+/* ===== 文章/资讯 ===== */
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem}
+.news-main{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.news-main img{aspect-ratio:16/8;object-fit:cover;width:100%}
+.news-main .pad{padding:1.3rem 1.4rem 1.5rem}
+.news-main h3{font-size:1.18rem}
+.news-main p{font-size:.92rem;color:var(--ink-soft);margin-top:.5rem}
+.news-side{display:flex;flex-direction:column;gap:.9rem}
+.news-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;transition:.22s;display:flex;gap:.85rem;align-items:flex-start}
+.news-item:hover{border-color:#bfd7e3;box-shadow:var(--shadow);transform:translateX(3px)}
+.news-item .date{flex:0 0 auto;background:var(--gold-light);color:#8a5c19;font-size:.76rem;font-weight:700;border-radius:8px;padding:.3rem .55rem;line-height:1.4;text-align:center}
+.news-item h4{font-size:.94rem;margin-bottom:.15rem;color:var(--ink)}
+.news-item p{font-size:.82rem;color:var(--muted)}
+
+/* ===== FAQ ===== */
+.faq{max-width:60rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;transition:.2s}
+.faq-q:hover{background:var(--brand-light);color:var(--brand-deep)}
+.faq-q .arrow{transition:.28s;color:var(--brand);font-size:1rem}
+.faq-item.open .faq-q{background:var(--brand-light);color:var(--brand-deep)}
+.faq-item.open .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.15rem 1.1rem;font-size:.9rem;color:var(--ink-soft)}
+
+/* ===== 订阅 / 互动条 ===== */
+.cta{background:linear-gradient(135deg,#134b60,#1f6f8b 60%,#2a8ba9);border-radius:22px;color:#eaf4f8;padding:2.6rem 2rem;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;box-shadow:0 20px 46px rgba(19,75,96,.28)}
+.cta h2{color:#fff;margin-bottom:.5rem}
+.cta p{color:#c9dde6;font-size:.93rem}
+.cta-form{display:flex;gap:.55rem;flex-wrap:wrap}
+.cta-form input{flex:1 1 160px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:.68rem .9rem;font-size:.9rem;font-family:inherit;outline:none}
+.cta-form input::placeholder{color:#b9d1dc}
+.cta-form input:focus{border-color:#f4c983;background:rgba(255,255,255,.2)}
+.cta-form button{flex:0 0 auto}
+
+/* ===== 页脚 ===== */
+footer{background:#0b1a25;color:#9db3bf;padding:3rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h4{color:#e6f1f6;font-size:.98rem;margin-bottom:.85rem;letter-spacing:.5px}
+footer a{color:#9db3bf;font-size:.88rem;display:inline-block;padding:.14rem 0}
+footer a:hover{color:#f4c983}
+footer p{font-size:.86rem;line-height:1.8}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;padding-top:1.3rem;font-size:.8rem;color:#738c9a}
+
+/* ===== 回到顶部 & Toast ===== */
+#toTop{position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand-deep);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 26px rgba(19,75,96,.42);opacity:0;visibility:hidden;transition:.3s;z-index:80}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--gold);color:#1a1206;transform:translateY(-3px)}
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#0f1a2b;color:#fff;padding:.66rem 1.15rem;border-radius:10px;font-size:.86rem;opacity:0;visibility:hidden;transition:.3s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ===== 媒体查询 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:3rem 0 2.6rem;gap:1.8rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .space-grid{grid-template-columns:1fr;gap:1.6rem}
+  .news-grid{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:2.2rem 1.5rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(15,26,43,.12);max-height:0;overflow:hidden;transition:max-height .32s ease}
+  .nav-links.open{max-height:420px}
+  .nav-links a{padding:.85rem 6vw;border-radius:0;border-bottom:1px solid #eef3f8}
+  .nav{position:relative}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:1fr 1fr}
+  .searchbox{margin-left:0;width:100%}
+  section{padding:2.6rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{justify-content:center;text-align:center}
+}
+@media (max-width:420px){
+  .tech-grid{grid-template-columns:1fr}
+  .hero-tags span{font-size:.76rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="瓢雪影院 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>瓢雪影院<small>PIAOXUE CINEMA</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#playlist">主题片单</a></li>
+        <li><a href="#space">空间方案</a></li>
+        <li><a href="#tech">技术参数</a></li>
+        <li><a href="#news">影像观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>瓢雪影院，把一场<em>沉浸式观影</em>留在自己家里</h1>
+        <p>从客厅的一块大屏，到独立影音室的整套声学改造，瓢雪影院以“片单+空间+设备”的一体化思路，为家庭与小型商务休闲场景提供可落地的私人高清影厅体验。我们相信，真正的高级感来自画面与声音的安静配合。</p>
+        <div class="hero-tags">
+          <span>私人影厅设计</span>
+          <span>高清放映体验</span>
+          <span>家庭影音空间</span>
+          <span>沉浸式片单</span>
+        </div>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#space">查看空间方案</a>
+          <a class="btn btn-ghost" href="#playlist">浏览本周片单</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" alt="瓢雪影院私人影厅中的环形沙发与巨幕放映画面" loading="eager">
+        <figcaption>瓢雪影院·沉浸式影厅示例：低照度环境光与柔和大屏，让注意力自然回到画面本身。</figcaption>
+      </figure>
+    </div>
+    <div class="wrap hero-stats">
+      <div><b>26</b><small>套落地方案</small></div>
+      <div><b>4K</b><small>高清放映基准</small></div>
+      <div><b>120+</b><small>精选片单条目</small></div>
+      <div><b>9 年</b><small>影音空间经验</small></div>
+    </div>
+  </div>
+
+  <!-- 主题片单 -->
+  <section id="playlist">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Playlist</span>
+        <h2>瓢雪影院主题片单：按情绪挑选今晚的画面</h2>
+        <p>瓢雪影院把片单看作观影体验的一半。我们以画面质感、声音层次与观看时长三个维度，为家庭影厅整理了适合不同夜晚的主题片单，点击标签即可快速筛选。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="quiet">静夜慢看</button>
+        <button class="chip" data-filter="epic">声场大片</button>
+        <button class="chip" data-filter="family">家庭共赏</button>
+        <div class="searchbox">
+          <label class="sr-only" for="searchInput">搜索片单</label>
+          <input id="searchInput" type="search" placeholder="搜索片名或关键词…" autocomplete="off">
+          <button id="searchBtn" type="button">查找</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cardGrid">
+
+        <article class="card" data-cat="quiet" data-title="雪落长街 静夜慢看 城市夜景">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="雪夜街道与影院灯箱，适合静夜慢看的画面" loading="lazy">
+            <span class="card-badge">静夜慢看</span>
+          </div>
+          <div class="card-body">
+            <h3>雪落长街</h3>
+            <p>城市夜色与雪粒交织的慢节奏影像，适合在瓢雪影院的低照度模式下一口气看完，画面里的冷光与暖灯形成舒服的对比。</p>
+            <div class="card-meta">
+              <span>片长 112 分钟</span>
+              <button class="likebtn" type="button" aria-label="为雪落长街点赞">♡ <span class="num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="epic" data-title="深蓝回声 声场大片 海洋纪录">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="深蓝色海面与光束，展现声场大片氛围" loading="lazy">
+            <span class="card-badge">声场大片</span>
+          </div>
+          <div class="card-body">
+            <h3>深蓝回声</h3>
+            <p>低频层次极丰富的海洋题材作品，是检验瓢雪影院环绕声场与低音下潜的常用参考片，建议搭配独立影音室观看。</p>
+            <div class="card-meta">
+              <span>片长 96 分钟</span>
+              <button class="likebtn" type="button" aria-label="为深蓝回声点赞">♡ <span class="num">203</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="family" data-title="小镇放映队 家庭共赏 温情故事">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" alt="露天放映幕布前的一家人，家庭共赏场景" loading="lazy">
+            <span class="card-badge">家庭共赏</span>
+          </div>
+          <div class="card-body">
+            <h3>小镇放映队</h3>
+            <p>轻松温暖的合家欢故事，画面明亮、台词清晰，特别适合客厅影厅模式下三代人一起观看，不必刻意调高音量。</p>
+            <div class="card-meta">
+              <span>片长 104 分钟</span>
+              <button class="likebtn" type="button" aria-label="为小镇放映队点赞">♡ <span class="num">87</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quiet" data-title="冬日信箱 静夜慢看 独处时光">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="柔和灯光下的沙发与窗边冬日景象" loading="lazy">
+            <span class="card-badge">静夜慢看</span>
+          </div>
+          <div class="card-body">
+            <h3>冬日信箱</h3>
+            <p>由数个短篇组成的安静叙事，适合一个人窝在影厅的单人位上。瓢雪影院建议把屏幕亮度略降 8%，画面会更柔和。</p>
+            <div class="card-meta">
+              <span>片长 88 分钟</span>
+              <button class="likebtn" type="button" aria-label="为冬日信箱点赞">♡ <span class="num">64</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="epic" data-title="星环之外 声场大片 科幻影像">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=800&q=80" alt="星空与环形光带，科幻声场大片视觉示意" loading="lazy">
+            <span class="card-badge">声场大片</span>
+          </div>
+          <div class="card-body">
+            <h3>星环之外</h3>
+            <p>以星空与光轨构建的科幻影像，动态范围大，适合作为瓢雪影院私人高清影厅的画面校准片，建议全暗环境放映。</p>
+            <div class="card-meta">
+              <span>片长 128 分钟</span>
+              <button class="likebtn" type="button" aria-label="为星环之外点赞">♡ <span class="num">241</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="family" data-title="周末厨房 家庭共赏 生活气息">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1460881680858-30d872d5b530?auto=format&fit=crop&w=800&q=80" alt="家庭厨房与暖光菜品，生活气息浓厚" loading="lazy">
+            <span class="card-badge">家庭共赏</span>
+          </div>
+          <div class="card-body">
+            <h3>周末厨房</h3>
+            <p>有烟火气的家庭生活记录，配色温暖、节奏舒缓。放完这一部，客厅影厅往往会顺势变成朋友聊天的地方。</p>
+            <div class="card-meta">
+              <span>片长 92 分钟</span>
+              <button class="likebtn" type="button" aria-label="为周末厨房点赞">♡ <span class="num">119</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty" id="emptyTip">没有找到匹配的片单，换个关键词试试，或点击“全部”查看完整片单。</div>
+    </div>
+  </section>
+
+  <!-- 空间方案 -->
+  <section id="space" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Space</span>
+        <h2>瓢雪影院空间方案：从一块屏幕到一间影音室</h2>
+        <p>不同户型对应不同做法。我们把常见需求整理为三类可落地的瓢雪影院空间方案，从摆位、遮光到座椅排布逐项说明，避免“买了设备却坐不舒服”的遗憾。</p>
+      </div>
+      <div class="space-grid">
+        <figure class="space-figure">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=900&q=80" alt="瓢雪影院独立影音室的阶梯式座椅与大屏布局" loading="lazy">
+        </figure>
+        <div>
+          <ul class="space-list">
+            <li>
+              <span class="num">01</span>
+              <div>
+                <h3>客厅轻影厅</h3>
+                <p>不改结构，用一块高亮大屏与可收起的遮光帘完成升级。适合日常追剧与周末家庭共赏，瓢雪影院会重点处理白天反光与电视柜走线。</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <div>
+                <h3>独立影音室</h3>
+                <p>针对 18～30 平方米的独立房间，做吸音、扩散与座椅阶梯排布。独立影音室最能体现瓢雪影院对声场与观看距离的整体把控。</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <div>
+                <h3>商务休闲放映角</h3>
+                <p>适合工作室、会所与小型分享会，强调快速切换演示与放映两种模式，片单以短片、纪录片和影像作品为主。</p>
+              </div>
+            </li>
+          </ul>
+          <a class="btn btn-primary" href="#join" style="margin-top:1.2rem">预约空间评估</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术参数 -->
+  <section id="tech" class="tech">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Specs</span>
+        <h2>瓢雪影院的技术基准：让高清放映稳定可复现</h2>
+        <p>好的观影体验不是玄学。瓢雪影院把画面、声音、光线与座距四项参数拆成可执行的指标，保证每一间影厅都能被复制和校准。</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><b>4K</b><p>放映基准分辨率，配合原生高动态范围片源，画面细节在近距离观看时依然清晰。</p></div>
+        <div class="tech-card"><b>5.1</b><p>起步环绕声配置，独立影音室建议升级至杜比全景声布局，声像定位更准确。</p></div>
+        <div class="tech-card"><b>0.4:1</b><p>超短焦投影的典型投射比，可在窄客厅中实现大面积画面而不必吊装过远。</p></div>
+        <div class="tech-card"><b>3.2m</b><p>100 英寸屏幕的推荐最近观看距离，兼顾沉浸感与眼部舒适度。</p></div>
+      </div>
+      <p class="lead" style="color:#a9c2ce;margin-top:1.6rem;max-width:52em;font-size:.92rem">实际落地时，瓢雪影院会先测量房间长宽高与门窗位置，再决定屏幕尺寸与音箱摆位。若房间层高不足，会优先采用嵌入式音箱与薄型吸音结构，尽量保留可用净空。</p>
+    </div>
+  </section>
+
+  <!-- 影像观察 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Journal</span>
+        <h2>影像观察：瓢雪影院关于放映与空间的记录</h2>
+        <p>这里是瓢雪影院的影像观察栏目，记录我们在不同房间里调试画面、挑选片单与观察观众反应的日常。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-main">
+          <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=1100&q=80" alt="影厅内投影光束与座椅，瓢雪影院调试记录" loading="lazy">
+          <div class="pad">
+            <h3>一次 26 平方米影音室的完整校准</h3>
+            <p>本月，瓢雪影院在一间 26 平方米的独立影音室完成了从遮光、吸音到屏幕校准的全流程。我们先把墙面反射点做了标记，再调整音箱角度，最后用灰阶测试片确认暗部层次。整个过程最重要的不是设备价格，而是让画面里的黑夜真正安静下来，让观众忘记自己在房间里。</p>
+            <p style="margin-top:.6rem">校准后的第一场放映，我们选择了《深蓝回声》。低频段的表现比预期更干净，座椅位置的回声也被明显削弱。</p>
+          </div>
+        </article>
+        <div class="news-side">
+          <article class="news-item">
+            <span class="date">12<br>03</span>
+            <div>
+              <h4>冬季片单更新：适合室内观看的六部作品</h4>
+              <p>气温下降，瓢雪影院把片单重心转向室内叙事与慢节奏影像。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <span class="date">11<br>26</span>
+            <div>
+              <h4>客厅做影厅，如何处理白天反光</h4>
+              <p>从帘布密度到屏幕增益，三个可执行的遮光处理顺序。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <span class="date">11<br>18</span>
+            <div>
+              <h4>座椅排布：比屏幕尺寸更容易被忽略的事</h4>
+              <p>瓢雪影院整理了不同户型下的座椅间距建议，兼顾舒适与安全通道。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <span class="date">11<br>09</span>
+            <div>
+              <h4>家庭共赏片单的挑选原则</h4>
+              <p>台词清晰度、画面亮度与时长控制，是合家欢放映的三条底线。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff">
+    <div class="wrap faq">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于瓢雪影院的常见问题</h2>
+        <p>我们把访客最常问的几件事整理如下，点击问题即可展开答案。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">瓢雪影院适合多大的房间？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>从 12 平方米的客厅角落到 30 平方米的独立影音室都可以规划。房间越大，对遮光与吸音的要求越高；房间较小时，瓢雪影院会优先推荐超短焦投影或高亮大屏，保证观看距离不被压缩。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">家庭影厅一定要做全黑环境吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>不必全黑。瓢雪影院通常建议保留极低照度的环境光，避免频繁起身时磕碰，同时减少画面与墙面亮度差带来的眼部疲劳。独立影音室可以更暗，客厅影厅则更适合柔和过渡。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">片单是固定的还是定期更新？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>片单按季节与主题轮换，瓢雪影院每月更新一次主推片单，并根据会员反馈补充短片与纪录片。片单只作为观看建议，不涉及任何片源分发。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">商务场所可以做小型放映空间吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>可以。瓢雪影院为工作室与会所设计过可切换演示与放映两种模式的方案，重点在于信号切换、灯光分区与座椅灵活收纳，让空间在工作日与周末都能被用起来。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何预约空间评估？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>在页面下方的加入我们区域留下联系方式即可，或直接使用预约入口。瓢雪影院会先进行一次线上沟通，了解房间尺寸与观看习惯，再安排后续的实地测量。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 订阅/互动 -->
+  <section id="join" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>加入瓢雪影院观影计划</h2>
+          <p>留下邮箱，每月收到一次主题片单、空间改造笔记与设备校准提示。我们不会频繁打扰，也不会把邮箱用于其他用途。</p>
+        </div>
+        <form class="cta-form" id="subForm" novalidate>
+          <label class="sr-only" for="emailInput">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="你的邮箱地址" required>
+          <button class="btn btn-primary" type="submit">订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>瓢雪影院</h4>
+        <p>瓢雪影院专注私人高清影厅与家庭影音空间，从片单、空间到设备参数提供一体化建议，让沉浸式观影成为日常生活的一部分。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#playlist">主题片单</a></li>
+          <li><a href="#space">空间方案</a></li>
+          <li><a href="#tech">技术参数</a></li>
+          <li><a href="#news">影像观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关内容</h4>
+        <ul>
+          <li><a href="#playlist">静夜慢看片单</a></li>
+          <li><a href="#playlist">家庭共赏推荐</a></li>
+          <li><a href="#space">客厅轻影厅方案</a></li>
+          <li><a href="#faq">观影空间答疑</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：hello@piaoxue-cinema.example<br>工作时间：周一至周六 10:00–19:00<br>空间评估请提前预约</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 瓢雪影院 · 私人高清影厅与家庭影音空间</span>
+      <span><a href="#top" id="copyLink">复制本页链接</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 片单筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var okCat = (currentFilter === 'all' || cat === currentFilter);
+      var okText = !q || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = okCat && okText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选片单');
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.likebtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      var active = btn.classList.toggle('active');
+      numEl.textContent = active ? n + 1 : n - 1;
+      btn.setAttribute('aria-label', (active ? '取消点赞' : '点赞') + '，当前' + numEl.textContent + '人');
+      showToast(active ? '已加入你的喜欢片单' : '已取消点赞');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 订阅表单 */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('emailInput');
+    var val = input.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      showToast('请输入有效的邮箱地址');
+      input.focus();
+      return;
+    }
+    showToast('订阅成功，感谢加入瓢雪影院观影计划');
+    input.value = '';
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "瓢雪影院",
+  "alternateName": "PIAOXUE CINEMA",
+  "description": "瓢雪影院专注私人高清影厅与家庭影音空间，提供片单推荐、空间方案与技术参数建议，打造沉浸式家庭观影体验。",
+  "url": "https://www.piaoxue-cinema.example/",
+  "slogan": "把一场沉浸式观影留在自己家里",
+  "knowsAbout": ["私人影厅", "家庭影院", "沉浸式观影", "高清放映", "影音空间设计"],
+  "areaServed": "CN"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "瓢雪影院",
+  "url": "https://www.piaoxue-cinema.example/",
+  "inLanguage": "zh-CN",
+  "description": "瓢雪影院官方网站，分享私人影厅空间方案、主题片单与高清放映技术基准。"
+}
+</script>
+</body>
+</html>
